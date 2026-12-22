@@ -11,17 +11,25 @@ public class OrderService {
     private final OrderValidator validator;
     private final PricingCalculator pricingCalculator;
     private final OrderWriter writer;
+    private final OrderRepository orderRepository;
     private final OrderConfirmationSender confirmationSender;
 
     public OrderService(
             OrderValidator validator,
             PricingCalculator pricingCalculator,
             OrderWriter writer,
+            OrderRepository orderRepository,
             OrderConfirmationSender confirmationSender) {
         this.validator = validator;
         this.pricingCalculator = pricingCalculator;
         this.writer = writer;
+        this.orderRepository = orderRepository;
         this.confirmationSender = confirmationSender;
+    }
+
+    @Transactional(readOnly = true)
+    public List<OrderResponse> listOrders() {
+        return orderRepository.findAllByOrderByIdAsc().stream().map(OrderResponse::from).toList();
     }
 
     @Transactional
