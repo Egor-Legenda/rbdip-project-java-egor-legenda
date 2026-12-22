@@ -31,7 +31,7 @@ class OrderNormalizationTest extends AbstractIntegrationTest {
 
         assertThat(jdbcTemplate.queryForList("""
                 SELECT count(*) FROM orders o JOIN customers c ON c.id = o.customer_id
-                WHERE c.full_name = 'Anna' AND c.address = 'Moscow'
+                WHERE c.first_name = 'Anna' AND c.last_name = '' AND c.address = 'Moscow'
                 GROUP BY c.id ORDER BY count(*)
                 """, Long.class)).containsExactly(1L, 2L);
         assertThat(jdbcTemplate.queryForList("SELECT product_id FROM order_items WHERE quantity = 2", Long.class))
